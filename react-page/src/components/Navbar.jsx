@@ -2,53 +2,91 @@ import React, { use, useState } from "react";
 import { IoClose } from "react-icons/io5";
 import * as Yup from "yup";
 
+
+
+export const karyawans = [
+{
+    "id": 1,
+    "name": "agus",
+    "phone": "1312312",
+    "email": "test@mail.com",
+    "job": "dev"
+}, 
+{
+    "id": 2,
+    "name": "budi",
+    "phone": "42112",
+    "email": "test2@mail.com",
+    "job": "lead"
+}, 
+{
+    "id": 3,
+    "name": "supri",
+    "phone": "151262",
+    "email": "test3@mail.com",
+    "job": "supir"
+},
+{
+    "id": 4,
+    "name": "ari",
+    "phone": "6234221",
+    "email": "test4@mail.com",
+    "job": "supir"
+}, 
+{
+    "id": 5,
+    "name": "anev",
+    "phone": "234672",
+    "email": "test5@mail.com",
+    "job": "designer"
+}
+]
+
+
+
+
 const Navbar = () => {
   const [showForm, setShowForm] = useState(false);
   const [formData, setFormData] = useState({
-    id: "",
+    id: 0,
     name: "",
     phone: "",
     email: "",
     job: "",
   });
 
+
+  
   const [errors, setErrors] = useState({});
 
   const validationSchema = Yup.object({
     id: Yup.number().required("id is required"),
     name: Yup.string().required("name is required"),
     phone: Yup.string().required("phone number is required"),
-    email: Yup.string().required("email is required"),
-    job: Yup.string().required("job role is required")
+    email: Yup.string().required("email is required").email("email is invalid"),
+    job: Yup.string().required("job role is required"),
   });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const nonParsed = {
-      id: 6,
-      name: "rahmat",
-      phone: "08903123",
-      email: "budi@rahmat.com",
-      job: "dev",
-    };
+      karyawans.push(formData);
+     console.log(karyawans)
 
-    const parsedUser = validationSchema.cast(nonParsed);
-
-    console.log(nonParsed, parsedUser);
-
-    try {
-      await validationSchema.validate(formData, { abortEarly: false });
       console.log("Form Submitted", formData);
-    } catch (error) {
-      const newErrors = {};
 
-      error.inner.forEach((err) => {
-        newErrors[err.path] = err.message;
-      });
+    // try {
+    //   await validationSchema.validate(formData, { abortEarly: false });
 
-      setErrors(newErrors);
-    }
+    // } catch (error) {
+    //   const newErrors = {};
+
+    //   error.inner.forEach((err) => {
+    //     newErrors[err.path] = err.message;
+    //   });
+
+    //   setErrors(newErrors);
+    // }
   };
 
   const handleChange = (e) => {
@@ -137,19 +175,26 @@ const Navbar = () => {
                         <option value="supir">supir</option>
                       </select>
                     </div>
+                    <br />
+                    <button
+                      type="submit"
+                      className="px-20 py-1 text-xl text-white font-semibold rounded-md bg-blue-500 hover:bg-blue-400"
+                    >
+                      Submit
+                    </button>
                   </form>
-                  <br />
-                  <button className="px-20 py-1 text-xl text-white font-semibold rounded-md bg-blue-500 hover:bg-blue-400">
-                    Submit
-                  </button>
                 </div>
               </div>
             </div>
           )}
         </div>
       </nav>
+
+      
     </div>
   );
 };
+
+
 
 export default Navbar;
