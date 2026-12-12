@@ -38,8 +38,8 @@ func main() {
 	fmt.Println(v.Abs())
 
 	//pointer
-	name := "bagas"
-	name2 := &name
+	name1 := "bagas"
+	name2 := &name1
 	*name2 = "agus"
 
 	println(*name2)
