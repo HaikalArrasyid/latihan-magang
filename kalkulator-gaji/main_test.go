@@ -14,6 +14,16 @@ var (
 	potongan_gaji string = inputGaji().potongan_gaji
 )
 
+
+func TestInputGaji(t *testing.T) {
+
+	assert.Equal(t, gaji_pokok, inputGaji().gaji_pokok, "input dengan yang dihitung harus sama")
+
+	assert.Equal(t, gaji_lembur, inputGaji().gaji_lembur, "input dengan yang dihitung harus sama")
+
+	assert.Equal(t, potongan_gaji, inputGaji().potongan_gaji, "input dengan yang dihitung harus sama")
+}
+
 func TestHitungGaji(t *testing.T) {
 
 	totalGaji := gaji_pokok + gaji_lembur
@@ -28,11 +38,3 @@ func TestHitungGaji(t *testing.T) {
 
 }
 
-func TestInputGaji(t *testing.T) {
-
-	assert.Equal(t, gaji_pokok, inputGaji().gaji_pokok, "input dengan yang dihitung harus sama")
-
-	assert.Equal(t, gaji_lembur, inputGaji().gaji_lembur, "input dengan yang dihitung harus sama")
-
-	assert.Equal(t, potongan_gaji, inputGaji().potongan_gaji, "input dengan yang dihitung harus sama")
-}

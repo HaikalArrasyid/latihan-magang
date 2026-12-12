@@ -1,93 +1,71 @@
-import React, { use, useState } from "react";
+import React, { useState } from "react";
 import { IoClose } from "react-icons/io5";
 import * as Yup from "yup";
 
-
-
-export const karyawans = [
-{
-    "id": 1,
-    "name": "agus",
-    "phone": "1312312",
-    "email": "test@mail.com",
-    "job": "dev"
-}, 
-{
-    "id": 2,
-    "name": "budi",
-    "phone": "42112",
-    "email": "test2@mail.com",
-    "job": "lead"
-}, 
-{
-    "id": 3,
-    "name": "supri",
-    "phone": "151262",
-    "email": "test3@mail.com",
-    "job": "supir"
-},
-{
-    "id": 4,
-    "name": "ari",
-    "phone": "6234221",
-    "email": "test4@mail.com",
-    "job": "supir"
-}, 
-{
-    "id": 5,
-    "name": "anev",
-    "phone": "234672",
-    "email": "test5@mail.com",
-    "job": "designer"
-}
-]
-
-
-
-
-const Navbar = () => {
+const Navbar = ({ listKaryawan, setListKaryawan }) => {
   const [showForm, setShowForm] = useState(false);
   const [formData, setFormData] = useState({
-    id: 0,
     name: "",
     phone: "",
     email: "",
     job: "",
   });
 
-
-  
   const [errors, setErrors] = useState({});
 
   const validationSchema = Yup.object({
-    id: Yup.number().required("id is required"),
     name: Yup.string().required("name is required"),
-    phone: Yup.string().required("phone number is required"),
+    phone: Yup.string()
+      .matches(/^\d{10}$/, "Phone Number must be 10 digits")
+      .required(),
     email: Yup.string().required("email is required").email("email is invalid"),
-    job: Yup.string().required("job role is required"),
+    job: Yup.string()
+      .min(1, "select job/role")
+      .required("job role is required"),
   });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-      karyawans.push(formData);
-     console.log(karyawans)
+    try {
+      await validationSchema.validate(formData, { abortEarly: false });
+      console.log("Form Submitted", newData);
+      console.log({ listKaryawan });
+    } catch (error) {
+      const newErrors = {};
 
-      console.log("Form Submitted", formData);
+      error.inner.forEach((err) => {
+        newErrors[err.path] = err.message;
+      });
 
-    // try {
-    //   await validationSchema.validate(formData, { abortEarly: false });
+      setErrors(newErrors);
+    }
 
-    // } catch (error) {
-    //   const newErrors = {};
+    const newData = {
+      id: listKaryawan.length + 1,
+      ...formData,
+    };
 
-    //   error.inner.forEach((err) => {
-    //     newErrors[err.path] = err.message;
-    //   });
+    console.log(listKaryawan, newData);
 
-    //   setErrors(newErrors);
-    // }
+    setListKaryawan([...listKaryawan, newData]);
+
+    setFormData({
+      name: "",
+      phone: "",
+      email: "",
+      job: "lead",
+    });
   };
+
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
+
+  //   karyawans.push(formData);
+  //   console.log(karyawans);
+
+  //   console.log("Form Submitted", formData);
+  // };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -125,15 +103,6 @@ const Navbar = () => {
 
                   <form onSubmit={handleSubmit}>
                     <div className="flex flex-col text-xl text-left gap-1 text-black">
-                      <label htmlFor="">Id: </label>
-                      <input
-                        type="number"
-                        name="id"
-                        className="rounded-md p-1 border-1 outline-none focus:border-blue-500 focus:bg-slate-50"
-                        required
-                        value={formData.id}
-                        onChange={handleChange}
-                      />
                       <label htmlFor="">Name: </label>
                       <input
                         type="text"
@@ -143,6 +112,9 @@ const Navbar = () => {
                         value={formData.name}
                         onChange={handleChange}
                       />
+                      {errors.name && (
+                        <div className="error">{errors.name}</div>
+                      )}
                       <label htmlFor="">Phone: </label>
                       <input
                         type="text"
@@ -152,6 +124,9 @@ const Navbar = () => {
                         value={formData.phone}
                         onChange={handleChange}
                       />
+                      {errors.phone && (
+                        <div className="error">{errors.phone}</div>
+                      )}
                       <label htmlFor="">Email: </label>
                       <input
                         type="email"
@@ -161,6 +136,9 @@ const Navbar = () => {
                         value={formData.email}
                         onChange={handleChange}
                       />
+                      {errors.email && (
+                        <div className="error">{errors.email}</div>
+                      )}
                       <label htmlFor="">Job: </label>
                       <select
                         name="job"
@@ -189,12 +167,8 @@ const Navbar = () => {
           )}
         </div>
       </nav>
-
-      
     </div>
   );
 };
-
-
 
 export default Navbar;

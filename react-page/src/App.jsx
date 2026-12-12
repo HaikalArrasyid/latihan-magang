@@ -1,35 +1,29 @@
-import { useEffect, useState } from "react";
-import { karyawans } from "./components/Navbar";
-
-
-
-
-
+import { useState } from "react";
+import karyawans from "./karyawan.json";
+import Navbar from "./components/Navbar";
 
 function App() {
-
-
- const [karyawan, setKaryawan] = useState(karyawans)
-
-  
- 
+  const [listKaryawan, setListKaryawan] = useState(karyawans);
 
   return (
     <div className="">
-   
-      <div className="card  flex items-center justify-center gap-10 pt-10 px-4 ">
-        {karyawan &&
-          karyawan.map(( karya) => {
+      <Navbar listKaryawan={listKaryawan} setListKaryawan={setListKaryawan} />
+
+      <div className="card flex items-center justify-center gap-10 pt-10 px-4 ">
+        {listKaryawan &&
+          listKaryawan.map((karyawan) => {
             return (
-              <div key={karya.id
-              } className="cotainer px-auto ">
-              
-                  name: <strong>{karya.name}</strong> <br />
-                  phone: {karya.phone} <br />
-                  email: {karya.email} <br />
-                  job: {karya.job}
+              <div className="cotainer px-auto">
+                <div
+                  className=" p-4 justify-center col-auto rounded-lg bg-blue-200 shadow-lg"
+                  key={karyawan.id}
+                >
+                  name: <strong>{karyawan.name}</strong> <br />
+                  phone: {karyawan.phone} <br />
+                  email: {karyawan.email} <br />
+                  job: {karyawan.job}
                 </div>
-           
+              </div>
             );
           })}
       </div>
