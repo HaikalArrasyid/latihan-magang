@@ -8,7 +8,7 @@ const Navbar = ({ listKaryawan, setListKaryawan }) => {
     name: "",
     phone: "",
     email: "",
-    job: "",
+    job: "lead",
   });
 
   const [errors, setErrors] = useState({});
